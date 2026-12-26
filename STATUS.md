@@ -1,7 +1,8 @@
 # STATUS — MUDQOW SOLUTIONS
 
 ## Current (2026-12-26)
-- **Live:** https://mudqow-solutions.vercel.app/ (Vercel project `keyraldev-1660s-projects/mudqow-solutions`, production deploy of `main`).
+- **Live:** https://mudqow-solutions.vercel.app/ (Vercel project `keyraldev-1660s-projects/mudqow-solutions`, production deploy of `main`; latest deployment `mudqow-solutions-4r7dpn6se-…`).
+- **Section-switch sensitivity fixed:** wheel step 32px → 100px, swipe 48px → 80px, momentum tail can no longer flip a second view (quiet-gesture lock + 850ms cooldown), horizontal drags ignored, inner scroll takes priority. Verified locally and on production.
 - **Source:** https://github.com/zacjactech/mudqow-solutions (public, `main`). New commits: push to `origin main`.
 - **Deploy:** `pnpm dlx vercel deploy --prod --yes` from repo root (CLI logged in as `keyraldev-1660`; `.vercel/` linked). No GitHub auto-deploy yet (`vercel git connect` optional).
 - UI/a11y fixes, hero H1 fix and hosting details: `docs/work-log/2026-12-26-ui-review-fixes.md`.

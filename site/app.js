@@ -140,20 +140,42 @@
   document.getElementById('scenePrev')?.addEventListener('click', () => triggerStep(-1));
   document.getElementById('sceneNext')?.addEventListener('click', () => triggerStep(1));
 
-  // Wheel / Trackpad Scroll Trigger (switches exactly ONE view per scroll gesture)
+  // Wheel / Trackpad / Swipe view switching: one deliberate gesture = one view.
+  // The lock is held until the gesture has settled AND the cooldown has elapsed,
+  // so a trackpad's momentum tail cannot flip a second view.
+  const WHEEL_STEP = 100;       // px of accumulated scroll before a view change
+  const WHEEL_COOLDOWN = 850;   // ms after a switch before another is allowed
+  const GESTURE_QUIET = 200;    // ms without wheel input that ends a gesture
+  const SWIPE_STEP = 80;        // px vertical touch swipe before a view change
   let wheelLocked = false;
+  let wheelLockedAt = 0;
   let wheelAccum = 0;
+  let wheelLastAt = 0;
   let wheelResetTimer = null;
+  let wheelSettleTimer = null;
+
+  const unlockWheel = () => {
+    wheelLocked = false;
+    wheelAccum = 0;
+  };
+
+  const holdWheelLock = () => {
+    const now = performance.now();
+    wheelLastAt = now;
+    const unlockAt = Math.max(now + GESTURE_QUIET, wheelLockedAt + WHEEL_COOLDOWN);
+    clearTimeout(wheelSettleTimer);
+    wheelSettleTimer = setTimeout(unlockWheel, unlockAt - now);
+  };
 
   const triggerStep = (dir) => {
     const nextIdx = Math.max(0, Math.min(order.length - 1, activeIdx + dir));
     if (nextIdx === activeIdx) return;
     wheelLocked = true;
+    wheelLockedAt = performance.now();
+    wheelAccum = 0;
+    clearTimeout(wheelResetTimer);
+    holdWheelLock();
     goTo(order[nextIdx]);
-    setTimeout(() => {
-      wheelLocked = false;
-      wheelAccum = 0;
-    }, 680);
   };
 
   window.addEventListener('wheel', (e) => {
@@ -167,41 +189,65 @@
       if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) return;
     }
     e.preventDefault();
-    if (wheelLocked) return;
+    if (wheelLocked) {
+      // Momentum / flicks during the transition just extend the lock.
+      holdWheelLock();
+      return;
+    }
 
-    wheelAccum += e.deltaY;
+    // Normalise line/page wheel modes to pixels (Firefox reports lines).
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
+    const delta = e.deltaY * unit;
+    if (!delta) return;
+    const now = performance.now();
+    if (now - wheelLastAt > GESTURE_QUIET) wheelAccum = 0;
+    wheelLastAt = now;
+    // Reversing direction cancels the partial scroll instead of adding up.
+    if (wheelAccum !== 0 && Math.sign(delta) !== Math.sign(wheelAccum)) wheelAccum = 0;
+    wheelAccum += delta;
     clearTimeout(wheelResetTimer);
     wheelResetTimer = setTimeout(() => {
       wheelAccum = 0;
-    }, 160);
+    }, GESTURE_QUIET);
 
-    if (wheelAccum >= 32) {
+    if (wheelAccum >= WHEEL_STEP) {
       triggerStep(1);
-    } else if (wheelAccum <= -32) {
+    } else if (wheelAccum <= -WHEEL_STEP) {
       triggerStep(-1);
     }
   }, { passive: false });
 
   // Touch Swipe Trigger (mobile / touchscreens)
+  let touchStartX = 0;
   let touchStartY = 0;
+  let touchStartScrollTop = 0;
   window.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0]?.clientX || 0;
     touchStartY = e.touches[0]?.clientY || 0;
+    const activeView = views[activeIdx];
+    touchStartScrollTop = activeView ? activeView.scrollTop : 0;
   }, { passive: true });
   window.addEventListener('touchend', (e) => {
     const drawerOpen = document.getElementById('quoteDrawer')?.classList.contains('is-open');
     if (drawerOpen || wheelLocked) return;
+    const endX = e.changedTouches[0]?.clientX || 0;
     const endY = e.changedTouches[0]?.clientY || 0;
+    const dx = endX - touchStartX;
     const diff = touchStartY - endY;
+    // Only clear vertical swipes count; horizontal drags (filter bar) and short taps do not.
+    if (Math.abs(diff) < SWIPE_STEP || Math.abs(diff) <= Math.abs(dx) * 1.5) return;
     const activeView = views[activeIdx];
     if (activeView && activeView.scrollHeight > activeView.clientHeight + 4) {
-      const atTop = activeView.scrollTop <= 2;
-      const atBottom = activeView.scrollTop + activeView.clientHeight >= activeView.scrollHeight - 2;
-      if (diff > 48 && atBottom) triggerStep(1);
-      else if (diff < -48 && atTop) triggerStep(-1);
+      // A swipe that scrolls the current view must not also change the view:
+      // only start from the boundary the gesture is heading toward.
+      const wasAtTop = touchStartScrollTop <= 2;
+      const wasAtBottom = touchStartScrollTop + activeView.clientHeight >= activeView.scrollHeight - 2;
+      if (diff > 0 && wasAtBottom) triggerStep(1);
+      else if (diff < 0 && wasAtTop) triggerStep(-1);
       return;
     }
-    if (diff > 48) triggerStep(1);
-    else if (diff < -48) triggerStep(-1);
+    if (diff > 0) triggerStep(1);
+    else if (diff < 0) triggerStep(-1);
   }, { passive: true });
 
   // Keyboard Left/Right/Up/Down navigation between views
