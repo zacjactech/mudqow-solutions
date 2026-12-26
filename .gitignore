@@ -5,3 +5,5 @@ mudqow-website-demo.mp4
 .vercel/
 node_modules/
 .DS_Store
+.vercel
+.env*

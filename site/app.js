@@ -864,28 +864,17 @@
     e.preventDefault();
     const email = document.getElementById('newsletterEmail')?.value.trim();
     if (!email) return;
-    try {
-      const res = await fetch(`${STUDIO_CONFIG.apiBase}/newsletter`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
-      if (res.ok) {
-        if (newsletterStatus) newsletterStatus.textContent = 'Subscribed. Watch your inbox for print promos & stock drops.';
-        e.target.reset();
-        return;
-      }
-    } catch {
-      // Static fallback
+    const res = await postOrFallback(
+      'newsletter',
+      { email },
+      'Newsletter signup',
+      `Please add ${email} to the MUDQOW Solutions updates list.`
+    );
+    if (newsletterStatus) {
+      newsletterStatus.textContent = res.mode === 'api'
+        ? 'Subscribed. Watch your inbox for print promos & stock drops.'
+        : 'Opening your email app to join the updates list...';
     }
-    try {
-      const list = JSON.parse(localStorage.getItem('mudqow-newsletter') || '[]');
-      if (!list.includes(email)) list.push(email);
-      localStorage.setItem('mudqow-newsletter', JSON.stringify(list));
-    } catch {
-      // Ignore storage errors
-    }
-    if (newsletterStatus) newsletterStatus.textContent = 'Subscribed for MUDQOW updates.';
     e.target.reset();
   });
 })();

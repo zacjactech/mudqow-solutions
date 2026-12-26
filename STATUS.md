@@ -1,18 +1,18 @@
 # STATUS — MUDQOW SOLUTIONS
 
-## Current
-- UI review & fix pass complete (2026-12-26). Details: `docs/work-log/2026-12-26-ui-review-fixes.md`.
-- Files changed: `site/index.html`, `site/styles.css`, `site/app.js`.
-- Verified: `node --check site/app.js`; design lint 0 errors / 20 informational warnings; Playwright screenshots + interaction/a11y/contrast/overflow checks at 320–1440px in dark and light, no console errors or failed requests.
+## Current (2026-12-26)
+- **Live:** https://mudqow-solutions.vercel.app/ (Vercel project `keyraldev-1660s-projects/mudqow-solutions`, production deploy of `main`).
+- **Source:** https://github.com/zacjactech/mudqow-solutions (public, `main`). New commits: push to `origin main`.
+- **Deploy:** `pnpm dlx vercel deploy --prod --yes` from repo root (CLI logged in as `keyraldev-1660`; `.vercel/` linked). No GitHub auto-deploy yet (`vercel git connect` optional).
+- UI/a11y fixes, hero H1 fix and hosting details: `docs/work-log/2026-12-26-ui-review-fixes.md`.
+- Verified live: `/`, `/brand/tokens.css`, `/styles.css`, `/app.js`, `/assets/*` all 200; all 8 views switch on desktop + mobile in dark/light with no console errors, failed requests or overflow.
 
-## Open before launch
-- Confirm production routing for `brand/tokens.css` (linked as `../brand/tokens.css` but not in `vercel.json` rewrites).
-- Test forms against deployed `/api/quote`, `/api/contact`, `/api/newsletter` (not tested locally on the static server).
+## Open / next
+- **Email relay not configured:** no Vercel env vars yet, so `/api/quote`, `/api/contact`, `/api/newsletter` return 503 and the site falls back to `mailto:hello@mudqowsolutions.com` (WhatsApp flows work). Add `RESEND_API_KEY` (+ `RESEND_AUDIENCE_ID` for newsletter; optional `STUDIO_TO_EMAIL`, `STUDIO_FROM_EMAIL`) in Vercel, then redeploy to enable direct email.
+- Optional: `pnpm dlx vercel git connect` for auto-deploy on push; footer pass, small-screen hero polish, `DESIGN.md`, favicon.
 - Not tested: real device touch gestures, screen-reader passes (VoiceOver/NVDA).
-
-## Done
-- WhatsApp number set to real studio line `+234 816 821 4878` (`wa.me/2348168214878`) in `site/app.js` and `site/index.html`.
+- GitHub Pages copy exists but `*.github.io` is blocked on this network; ignore it.
 
 ## Notes
-- No git repo, no package manager, no build step; static site served from repo root.
-- Design tokens live in `brand/tokens.css`; brand rules in `brand/brand-guidelines.md`. No `DESIGN.md` yet.
+- Static HTML/CSS/JS (`site/`) + Vercel serverless functions (`api/`); tokens in `brand/tokens.css`; no build step, no package manager.
+- Do not commit `.env.local` or `.vercel/` (ignored). Root `index.html` was removed; `/` is served by the `vercel.json` rewrite.

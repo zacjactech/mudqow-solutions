@@ -66,9 +66,8 @@ Review the MUDQOW Solutions single-page "deck" site (`site/index.html`, `site/st
 - Real WhatsApp number supplied: `+234 816 821 4878` (wa.me `2348168214878`), updated in `site/app.js` config and `site/index.html` channel link. Email `hello@mudqowsolutions.com` remains as supplied.
 
 ## Settings and manual steps
-- Deployment (`vercel.json`) rewrites `/`, `/styles.css`, `/app.js`, `/assets/*` but not `/brand/tokens.css`, which `site/index.html` links via `../brand/tokens.css`. On Vercel the tokens stylesheet may 404; add a rewrite/route for `/brand/tokens.css` or inline tokens before launch. Not changed here (deploy config change needs approval).
-- Confirm `vercel.json` serves `/site/assets/*` or the site is deployed with `site/` as root.
-- Update `STUDIO_CONFIG.whatsappNumber` in `site/app.js` and the `wa.me` link in `site/index.html` with the real business number.
+- Vercel routing verified live: `/` → `/site/index.html` via `vercel.json`, `/styles.css` and `/app.js` rewritten to `site/`, `/assets/*` to `site/assets/*`, and `/brand/tokens.css` served directly. No `vercel.json` change was needed.
+- WhatsApp number updated to `2348168214878` in `site/app.js` and the `wa.me` link in `site/index.html` (see Hosting for live URL and the still-unset Resend env vars).
 
 ## Follow-up: hero review
 - Reviewed hero at 1440/1600/1920/1366/1024/768/390/360/320 in both themes plus `prefers-reduced-motion`.
@@ -76,12 +75,18 @@ Review the MUDQOW Solutions single-page "deck" site (`site/index.html`, `site/st
 - Passed: heading order (single H1), arrow-key radiogroup + CTA label sync without switching views, reduced-motion disables line reveal/Ken Burns and hides cursor dot, contrast of H1/lead/panel on scrim, panel heights and button sizes at 1024–1920, no horizontal overflow at any width.
 - Open (optional polish, not changed): on 360/320 the H1 breaks "final-year" after the hyphen into 6 lines and hero actions stack; at 320x568 the scene pill overlaps the primary CTA on first paint (content is scrollable, 106px bottom clearance). Hero CTA "Send spec for same day print" could read "Send spec for same-day order" to match the ID cards/flyers row. Light theme keeps the hero dark while the header switches to light glass (intentional cinematic hero, no contrast issue).
 
-## Hosting (in progress)
-- User asked: "host it".
-- Goal: get the site live on a public URL; confirm production routes for `brand/tokens.css`, assets and `/api/*`; verify the deployed page in a browser.
-- Status: checking available deploy credentials/hosts (gh authenticated as `zacjactech`; no Vercel token/CLI session found yet).
+## Hosting
+- User asked: "host it". **Live at https://mudqow-solutions.vercel.app/** — Vercel project `keyraldev-1660s-projects/mudqow-solutions`, production deployment `mudqow-solutions-mp5kc9q4p-keyraldev-1660s-projects.vercel.app`.
+- Source is pushed to public GitHub repo `zacjactech/mudqow-solutions` (`main`). `.gitignore` excludes the unused 4.6 MB local promo render, `.vercel/`, `.env*`, `node_modules/`, `.DS_Store`; the `.env.local` created by the Vercel CLI stays ignored.
+- GitHub Pages was tried first (`https://zacjactech.github.io/mudqow-solutions/`, build `built`) but `*.github.io` is unreachable on this network (connection refused from curl, webfetch and the in-app browser), so it cannot be used or verified here. The temporary root redirect `index.html` added for Pages was removed so the existing `vercel.json` rewrite `/` → `/site/index.html` serves the site directly at the domain root (200, 36.5 KB HTML); relative links resolve through the `/styles.css`, `/app.js`, `/assets/*` rewrites, and `/brand/tokens.css` is served directly.
+- **Verified live** (`curl` + Playwright Chromium): `/` 200 `text/html`; `/brand/tokens.css` 200 `text/css`; `/styles.css`, `/app.js`, `/assets/commercial-print.jpg`, `/assets/mudqow-brand-video.mp4` 200; all 8 views switch at 1440×900 and 390×844 in dark and light with zero console errors, zero failed requests, zero 4xx/5xx responses, brand tokens computed, H1 three lines, no horizontal overflow.
+- **API handlers fixed to fail closed:** `api/quote.js`, `api/contact.js`, `api/newsletter.js` now return `503` when `RESEND_API_KEY` (and `RESEND_AUDIENCE_ID` for newsletter) is missing instead of returning `200 ok` while sending nothing; newsletter also returns `502` if Resend rejects. Verified live: POST to all three returns 503 while no env vars are set.
+- **`site/app.js` newsletter:** now uses `postOrFallback`, so an unconfigured or failed relay opens the visitor's mail app with a "Newsletter signup" email instead of storing locally and claiming "Subscribed".
+- No Vercel env vars are set yet (`vercel env ls` → none). Until `RESEND_API_KEY` (and `RESEND_AUDIENCE_ID` for the newsletter, optionally `STUDIO_TO_EMAIL` / `STUDIO_FROM_EMAIL`) is added in Vercel and the project redeployed, email quote/contact/newsletter fall back to `mailto:hello@mudqowsolutions.com`; the WhatsApp quote and contact flows work directly.
+- Deploys are CLI-only for now: `pnpm dlx vercel deploy --prod --yes` from the repo root (CLI logged in as `keyraldev-1660`). `vercel git connect` was not run, so pushes to GitHub do not auto-deploy yet.
 
 ## Next steps
-1. Confirm Vercel routing for `brand/tokens.css` and media assets; retest forms against deployed `/api/*`.
+1. Add `RESEND_API_KEY` (+ `RESEND_AUDIENCE_ID` for the newsletter) in Vercel → Settings → Environment Variables, then redeploy; email forms will switch from `mailto` fallback to direct delivery. Optionally run `pnpm dlx vercel git connect` so GitHub pushes auto-deploy.
 2. Add a `DESIGN.md` from `brand/brand-guidelines.md` so design lint can downgrade/allow the intentional gradient layer.
-3. Optional: add tests for drawer focus trap and storage sanitization if the site moves into a bundled workspace (currently no test runner in the repo).
+3. Optional polish not done: footer pass (mobile stacking, quick links, `contentinfo` landmark, dynamic year); small-screen hero hyphen break and 320px pill overlap; hero CTA copy "same-day order".
+4. Optional: add tests for drawer focus trap and storage sanitization if the site moves into a bundled workspace (currently no test runner in the repo).
