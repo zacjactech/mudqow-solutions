@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MUDQOW Solutions — Commercial Print, Final-Year Binding & Office Tech</title>
+  <meta name="description" content="MUDQOW Solutions: same-day flyers, PVC ID cards and banners, confidential final-year academic support and hardcover thesis binding, plus vetted printers and laptops under one roof." />
+  <script>
+    try {
+      if (localStorage.getItem('mudqow-theme') === 'light') document.documentElement.classList.remove('dark');
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../brand/tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Floating Liquid-Glass Nav -->
+  <header class="site-header" id="top">
+    <div class="nav-shell">
+      <div class="view-progress" id="viewProgress" aria-hidden="true"></div>
+      <button type="button" class="wordmark" data-goto="home" aria-label="MUDQOW Solutions home">
+        <span class="wordmark-main">MUDQOW</span>
+        <span class="wordmark-rule" aria-hidden="true"></span>
+        <span class="wordmark-sub">SOLUTIONS</span>
+      </button>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link is-active" data-goto="home">Home</button>
+        <button type="button" class="nav-link" data-goto="about">About</button>
+        <button type="button" class="nav-link" data-goto="services">Services</button>
+        <button type="button" class="nav-link" data-goto="gallery">Gallery</button>
+        <button type="button" class="nav-link" data-goto="process">Process</button>
+        <button type="button" class="nav-link" data-goto="reviews">Reviews</button>
+        <button type="button" class="nav-link" data-goto="questions">FAQ</button>
+        <button type="button" class="nav-link" data-goto="contact">Contact</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode">
+          <span class="theme-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="btn btn-accent btn-sm" data-open-quote="Commercial print">Get a quote</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-edge Section Indicator Dots -->
+  <aside class="deck-dots" aria-label="Section switcher">
+    <button type="button" class="deck-dot is-active" data-goto="home" aria-label="Home"></button>
+    <button type="button" class="deck-dot" data-goto="about" aria-label="About us"></button>
+    <button type="button" class="deck-dot" data-goto="services" aria-label="Services"></button>
+    <button type="button" class="deck-dot" data-goto="gallery" aria-label="Product gallery"></button>
+    <button type="button" class="deck-dot" data-goto="process" aria-label="Process"></button>
+    <button type="button" class="deck-dot" data-goto="reviews" aria-label="Reviews"></button>
+    <button type="button" class="deck-dot" data-goto="questions" aria-label="Questions"></button>
+    <button type="button" class="deck-dot" data-goto="contact" aria-label="Contact &amp; newsletter"></button>
+  </aside>
+
+  <!-- Subtle Scene Counter & 2027 Spatial HUD -->
+  <div class="scene-counter" id="sceneCounter" aria-live="polite">
+    <button type="button" class="scene-nav-btn" id="scenePrev" aria-label="Previous section">‹</button>
+    <span id="sceneCurrent">01</span>
+    <span class="scene-sep">/</span>
+    <span>08</span>
+    <button type="button" class="scene-nav-btn" id="sceneNext" aria-label="Next section">›</button>
+    <span class="scene-hint" id="sceneHint">· Scroll or ↑ ↓</span>
+  </div>
+  <div class="spatial-hud" id="spatialHud" aria-hidden="true">X 000 · Y 000</div>
+
+  <!-- Static Non-Scrolling Viewport Deck (100dvh, zero scrollbar) -->
+  <main class="deck" id="deck">
+    <!-- Global Interactive Atmospheric Background (Video + Dynamic Photos + Canvas) -->
+    <div class="ambient-layer" aria-hidden="true">
+      <div class="ambient-media">
+        <video class="amb-video" data-bg-for="gallery" muted loop playsinline preload="none">
+          <source src="./assets/mudqow-brand-video.mp4" type="video/mp4" />
+        </video>
+        <img class="amb-img" data-bg-for="about" src="./assets/commercial-print.jpg" alt="" />
+        <img class="amb-img" data-bg-for="services" src="./assets/hardcover-thesis.jpg" alt="" />
+        <img class="amb-img" data-bg-for="process" src="./assets/printer-laptop.jpg" alt="" />
+        <img class="amb-img" data-bg-for="reviews" src="./assets/hardcover-thesis.jpg" alt="" />
+        <img class="amb-img" data-bg-for="questions" src="./assets/commercial-print.jpg" alt="" />
+        <img class="amb-img" data-bg-for="contact" src="./assets/printer-laptop.jpg" alt="" />
+      </div>
+      <div class="ambient-scrim"></div>
+      <canvas id="bgCanvas"></canvas>
+      <div class="ambient-grid"></div>
+      <div class="ambient-glow"></div>
+    </div>
+    <div class="shutter-flash" id="shutterFlash" aria-hidden="true"></div>
+
+    <!-- VIEW 1: LANDING / HERO -->
+    <section class="deck-view is-active" data-view="home" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="./assets/commercial-print.jpg" alt="" width="1400" height="1000" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+
+      <div class="container view-inner hero-inner">
+        <div class="hero-copy">
+          <h1 class="display-h1">
+            <span class="line-mask"><span class="line-inner">Printing, final-year</span></span>
+            <span class="line-mask"><span class="line-inner">binding, and office</span></span>
+            <span class="line-mask"><span class="line-inner">tech under one roof.</span></span>
+          </h1>
+          <p class="lead">
+            Flyers, PVC ID cards, banners, plagiarism checks, ethics prep, hardcover binding, printers, and laptops.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-accent btn-lg" data-open-quote="Commercial print">Request a quote</button>
+            <button type="button" class="btn btn-hero-ghost btn-lg" data-goto="gallery">Explore gallery</button>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Quick turnaround check">
+          <p class="panel-title">Check turnaround</p>
+          <div class="panel-options" role="radiogroup" aria-label="Select service">
+            <button type="button" class="panel-row is-active" data-service="ID cards, flyers, and banners" data-time="Same day" data-cta="Send spec for same day print" role="radio" aria-checked="true">
+              <span>ID cards, flyers, and banners</span>
+              <span class="panel-time">Same day</span>
+            </button>
+            <button type="button" class="panel-row" data-service="Clearance, ethics, and binding" data-time="24-48h" data-cta="Send spec for 24-48h order" role="radio" aria-checked="false" tabindex="-1">
+              <span>Clearance, ethics, and binding</span>
+              <span class="panel-time">24-48h</span>
+            </button>
+            <button type="button" class="panel-row" data-service="Printers, laptops, and toners" data-time="In stock" data-cta="Ask about available stock" role="radio" aria-checked="false" tabindex="-1">
+              <span>Printers, laptops, and toners</span>
+              <span class="panel-time">In stock</span>
+            </button>
+          </div>
+          <button type="button" class="btn btn-light btn-full" id="heroQuoteBtn">Send spec for same day print</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ABOUT US -->
+    <section class="deck-view" data-view="about" id="about">
+      <div class="container view-inner">
+        <div class="view-head">
+          <h2>About MUDQOW Solutions</h2>
+          <button type="button" class="btn btn-accent" data-goto="contact">Talk to our desk</button>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story geo-chamfer-br">
+            <span class="eyebrow">Who we are</span>
+            <h3>Built for tight deadlines, crisp press work, and dependable hardware.</h3>
+            <p>
+              MUDQOW Solutions bridges two worlds under one roof: confidential final-year academic support and fast-turnaround commercial printing, backed by vetted office printers and laptops.
+            </p>
+            <p>
+              Whether a graduating student needs ethical clearance formatting and gold-foil hardcover binding, or a growing team needs PVC staff IDs, roll-up banners, and reliable laser printers, every job passes a manual proof check before handover.
+            </p>
+            <div class="about-metrics">
+              <div class="metric-pill"><strong>Same day</strong><span>Flyers &amp; PVC IDs</span></div>
+              <div class="metric-pill"><strong>24-48h</strong><span>Thesis &amp; clearance</span></div>
+              <div class="metric-pill"><strong>100%</strong><span>Confidential files</span></div>
+            </div>
+          </div>
+
+          <div class="about-pillars">
+            <article class="pillar-card">
+              <span class="pillar-num">01</span>
+              <div>
+                <h4>Academic &amp; Final-Year Precision</h4>
+                <p>Final-year clearance, plagiarism screening, ethical clearance prep, proofreading, and hardcover dissertation binding.</p>
+              </div>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-num">02</span>
+              <div>
+                <h4>Commercial &amp; Event Print Craft</h4>
+                <p>Sharp 300 DPI flyers, departmental handbooks, PVC ID cards with lanyards, certificates, and large-format banners.</p>
+              </div>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-num">03</span>
+              <div>
+                <h4>Hardware Matched to Workload</h4>
+                <p>Printers, multifunction copiers, student and office laptops, plus genuine toners and paper stock guidance.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DETAILED EDITORIAL SERVICES -->
+    <section class="deck-view" data-view="services" id="services">
+      <div class="container view-inner">
+        <div class="view-head">
+          <h2>Services in detail</h2>
+          <button type="button" class="btn btn-accent" data-open-quote="Commercial print">Request a quote</button>
+        </div>
+
+        <div class="editorial-services">
+          <div class="svc-stage geo-chamfer-tl" id="svcStage">
+            <img src="./assets/commercial-print.jpg" alt="Commercial print proofs and PVC ID cards" class="stage-img is-active" data-stage="print" />
+            <img src="./assets/hardcover-thesis.jpg" alt="Gold-foil hardcover dissertation binding" class="stage-img" data-stage="academic" />
+            <img src="./assets/printer-laptop.jpg" alt="Office printer and laptop workstation" class="stage-img" data-stage="hardware" />
+            <span class="stage-badge" id="stageBadge">Same day</span>
+            <div class="crop-marks" aria-hidden="true"><span class="cm-tl"></span><span class="cm-tr"></span><span class="cm-bl"></span><span class="cm-br"></span></div>
+          </div>
+
+          <div class="svc-index">
+            <div class="svc-row is-active" data-stage-trigger="print">
+              <button type="button" class="svc-trigger" aria-expanded="true">
+                <span class="svc-row-title">Commercial &amp; Bulk Print</span>
+                <span class="svc-row-meta">
+                  <span class="svc-tag">Same day</span>
+                  <span class="svc-plus" aria-hidden="true"></span>
+                </span>
+              </button>
+              <div class="svc-panel">
+                <div class="svc-panel-inner">
+                  <p>Sharp color calibration, clean guillotine trims, and press-checked proofs for businesses, schools, and events.</p>
+                  <div class="svc-caps svc-caps-detail">
+                    <span>PVC ID cards &amp; custom lanyards</span>
+                    <span>Flyer design &amp; A4/A5 print</span>
+                    <span>Roll-up &amp; outdoor flex banners</span>
+                    <span>Handbooks, manuals &amp; booklets</span>
+                    <span>Certificates, letterheads &amp; seals</span>
+                    <span>Bulk event &amp; conference packs</span>
+                  </div>
+                  <button type="button" class="btn btn-accent" data-open-quote="Commercial print">Get a print quote</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="svc-row" data-stage-trigger="academic">
+              <button type="button" class="svc-trigger" aria-expanded="false">
+                <span class="svc-row-title">Final-Year &amp; Academic Support</span>
+                <span class="svc-row-meta">
+                  <span class="svc-tag">24-48h</span>
+                  <span class="svc-plus" aria-hidden="true"></span>
+                </span>
+              </button>
+              <div class="svc-panel">
+                <div class="svc-panel-inner">
+                  <p>Confidential, faculty-compliant support so your research, ethics approval, and final clearance pass without delays.</p>
+                  <div class="svc-caps svc-caps-detail">
+                    <span>Final-year clearance documentation</span>
+                    <span>Plagiarism check &amp; similarity report</span>
+                    <span>Ethical clearance prep &amp; forms</span>
+                    <span>Project proofreading &amp; writing</span>
+                    <span>Hardcover thesis &amp; foil spine</span>
+                    <span>Departmental handbooks &amp; guides</span>
+                  </div>
+                  <button type="button" class="btn btn-accent" data-open-quote="Final-year &amp; academic">Start final-year order</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="svc-row" data-stage-trigger="hardware">
+              <button type="button" class="svc-trigger" aria-expanded="false">
+                <span class="svc-row-title">Printers, Laptops &amp; Office Tech</span>
+                <span class="svc-row-meta">
+                  <span class="svc-tag">In stock</span>
+                  <span class="svc-plus" aria-hidden="true"></span>
+                </span>
+              </button>
+              <div class="svc-panel">
+                <div class="svc-panel-inner">
+                  <p>Vetted machines matched to your daily print volume, study workload, or office team budget—ready to run.</p>
+                  <div class="svc-caps svc-caps-detail">
+                    <span>Laser &amp; EcoTank office printers</span>
+                    <span>Student &amp; workstation laptops</span>
+                    <span>Original toners, inks &amp; drums</span>
+                    <span>A4/A3 bond &amp; glossy paper stock</span>
+                    <span>Driver setup &amp; wireless config</span>
+                    <span>Print-cost &amp; volume advisory</span>
+                  </div>
+                  <button type="button" class="btn btn-accent" data-open-quote="Printers, laptops, and toners">Ask about stock</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: PRODUCT GALLERY -->
+    <section class="deck-view" data-view="gallery" id="gallery">
+      <div class="container view-inner">
+        <div class="view-head">
+          <h2>Product gallery</h2>
+          <div class="filter-bar" id="filterBar" role="group" aria-label="Filter sample products">
+            <div class="filter-indicator" id="filterIndicator" aria-hidden="true"></div>
+            <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-filter="print" aria-pressed="false">Print</button>
+            <button type="button" class="filter-pill" data-filter="academic" aria-pressed="false">Academic</button>
+            <button type="button" class="filter-pill" data-filter="hardware" aria-pressed="false">Hardware</button>
+          </div>
+        </div>
+
+        <div class="specimen-deck gallery-deck">
+          <article class="specimen-card geo-chamfer-tr" data-cat="academic">
+            <div class="specimen-media">
+              <img src="./assets/hardcover-thesis.jpg" alt="Gold-foil hardcover dissertation and bound thesis" />
+              <span class="specimen-index">01</span>
+              <span class="specimen-badge">24-48h</span>
+            </div>
+            <div class="specimen-body">
+              <span class="specimen-cat">Academic · Binding</span>
+              <h3>Hardcover Thesis &amp; Clearance</h3>
+              <p>Gold-foil spine, faculty-approved margins, plagiarism check, and ethical clearance formatting.</p>
+              <button type="button" class="btn btn-ghost btn-sm" data-open-quote="Clearance, ethics, and binding">Quote this sample</button>
+            </div>
+          </article>
+
+          <article class="specimen-card geo-chamfer-br" data-cat="print">
+            <div class="specimen-media">
+              <img src="./assets/commercial-print.jpg" alt="PVC staff ID cards, flyers, and studio brochures" />
+              <span class="specimen-index">02</span>
+              <span class="specimen-badge">Same day</span>
+            </div>
+            <div class="specimen-body">
+              <span class="specimen-cat">Print · Identity &amp; Promo</span>
+              <h3>PVC ID Cards, Flyers &amp; Banners</h3>
+              <p>CR80 PVC cards, branded lanyards, crisp flyers, handbooks, and 85×200 cm roll-up banners.</p>
+              <button type="button" class="btn btn-ghost btn-sm" data-open-quote="ID cards, flyers, and banners">Quote this sample</button>
+            </div>
+          </article>
+
+          <article class="specimen-card geo-chamfer-bl" data-cat="hardware">
+            <div class="specimen-media">
+              <img src="./assets/printer-laptop.jpg" alt="Multifunction office printer and laptop" />
+              <span class="specimen-index">03</span>
+              <span class="specimen-badge">In stock</span>
+            </div>
+            <div class="specimen-body">
+              <span class="specimen-cat">Hardware · Printers &amp; PCs</span>
+              <h3>Office Printers, Laptops &amp; Toners</h3>
+              <p>Ready-to-deploy printers, student and business laptops, genuine toners, and paper packs.</p>
+              <button type="button" class="btn btn-ghost btn-sm" data-open-quote="Printers, laptops, and toners">Check availability</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: INTERACTIVE HOW IT WORKS WORKFLOW -->
+    <section class="deck-view" data-view="process" id="process">
+      <div class="container view-inner">
+        <div class="view-head">
+          <h2>How it works</h2>
+          <span class="workflow-status" id="workflowStatus">Step 01 of 03</span>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="workflow-steps" role="tablist" aria-label="Workflow steps">
+            <div class="workflow-rail"><div class="workflow-rail-fill" id="workflowFill"></div></div>
+
+            <button type="button" class="wf-step is-active" id="wfTab0" data-wf="0" role="tab" aria-selected="true" aria-controls="wfPanel0">
+              <span class="wf-num">01</span>
+              <div>
+                <h3>Send your file or spec</h3>
+                <p>Send your PDF, dimensions, quantity, or hardware spec directly to WhatsApp or Email in one click.</p>
+              </div>
+            </button>
+
+            <button type="button" class="wf-step" id="wfTab1" data-wf="1" role="tab" aria-selected="false" aria-controls="wfPanel1" tabindex="-1">
+              <span class="wf-num">02</span>
+              <div>
+                <h3>Review proof before print</h3>
+                <p>We verify margins, bleed, similarity reports, or specs before anything goes to press.</p>
+              </div>
+            </button>
+
+            <button type="button" class="wf-step" id="wfTab2" data-wf="2" role="tab" aria-selected="false" aria-controls="wfPanel2" tabindex="-1">
+              <span class="wf-num">03</span>
+              <div>
+                <h3>Pick up or receive delivery</h3>
+                <p>Collect packed hardcover theses, crisp ID cards, banners, or ready-to-run devices.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="workflow-stage geo-chamfer-br">
+            <div class="wf-card is-active" id="wfPanel0" data-wf-panel="0" role="tabpanel" aria-labelledby="wfTab0">
+              <div class="wf-chip">Incoming spec</div>
+              <div class="wf-mock-row"><span>Service</span><strong>PVC ID cards &amp; flyers</strong></div>
+              <div class="wf-mock-row"><span>Quantity</span><strong>50 units</strong></div>
+              <div class="wf-mock-row"><span>Target</span><strong class="lime">Same day</strong></div>
+              <button type="button" class="btn btn-accent btn-full" data-open-quote="ID cards, flyers, and banners">Send your spec</button>
+            </div>
+
+            <div class="wf-card" id="wfPanel1" data-wf-panel="1" role="tabpanel" aria-labelledby="wfTab1">
+              <div class="wf-chip">Live proof check</div>
+              <div class="wf-check"><span>Print bleed &amp; 300 DPI</span><strong class="lime">Passed</strong></div>
+              <div class="wf-check"><span>Margins &amp; spine alignment</span><strong class="lime">Verified</strong></div>
+              <div class="wf-check"><span>Plagiarism &amp; ethics format</span><strong class="lime">Confidential</strong></div>
+              <button type="button" class="btn btn-accent btn-full" data-open-quote="Clearance, ethics, and binding">Submit draft for review</button>
+            </div>
+
+            <div class="wf-card" id="wfPanel2" data-wf-panel="2" role="tabpanel" aria-labelledby="wfTab2">
+              <div class="wf-chip">Ready for pickup</div>
+              <div class="wf-mock-row"><span>QC sleeve</span><strong class="lime">Stamped</strong></div>
+              <div class="wf-mock-row"><span>Packaging</span><strong>Flat &amp; protected</strong></div>
+              <div class="wf-mock-row"><span>Handover</span><strong>Counter or dispatch</strong></div>
+              <button type="button" class="btn btn-accent btn-full" data-open-quote="Commercial print">Book an order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: CLIENT REVIEWS & SUBMIT REVIEW -->
+    <section class="deck-view" data-view="reviews" id="reviews">
+      <div class="container view-inner">
+        <div class="view-head">
+          <h2>Client reviews</h2>
+          <span class="workflow-status" id="reviewSummary">4.9 ★ · Verified studio feedback</span>
+        </div>
+
+        <div class="reviews-grid">
+          <div class="reviews-list" id="reviewsList" aria-live="polite">
+            <article class="review-card">
+              <div class="review-top">
+                <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="review-tag">Hardcover &amp; Clearance</span>
+              </div>
+              <p>“My plagiarism screening, ethical clearance formatting, and two gold-foil hardcover copies were ready in 36 hours without a single margin issue.”</p>
+              <div class="review-author"><strong>Tunde A.</strong><span>Final-Year Engineering</span></div>
+            </article>
+
+            <article class="review-card">
+              <div class="review-top">
+                <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="review-tag">PVC IDs &amp; Banners</span>
+              </div>
+              <p>“Ordered 120 staff PVC ID cards and two roll-up banners for our seminar. Same-day proof check and clean color match.”</p>
+              <div class="review-author"><strong>Amaka O.</strong><span>Operations Lead</span></div>
+            </article>
+
+            <article class="review-card">
+              <div class="review-top">
+                <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="review-tag">Printer &amp; Laptop</span>
+              </div>
+              <p>“They matched our office with a high-yield EcoTank printer and two laptops, plus stocked our toners on the spot.”</p>
+              <div class="review-author"><strong>Ibrahim K.</strong><span>Admin Studio</span></div>
+            </article>
+          </div>
+
+          <aside class="review-form-card geo-chamfer-tl">
+            <h3>Add your review</h3>
+            <p class="review-sub">Worked with MUDQOW Solutions? Share your experience.</p>
+            <form id="reviewForm" class="review-form">
+              <div class="field-row">
+                <input type="text" id="reviewName" placeholder="Your name" aria-label="Your name" required maxlength="48" autocomplete="name" />
+                <select id="reviewService" aria-label="Service used">
+                  <option value="Commercial Print">Commercial Print</option>
+                  <option value="Hardcover &amp; Clearance">Hardcover &amp; Clearance</option>
+                  <option value="Printers &amp; Laptops">Printers &amp; Laptops</option>
+                </select>
+              </div>
+              <div class="rating-picker" role="radiogroup" aria-label="Star rating">
+                <span>Rating</span>
+                <div class="star-btns" id="starPicker" role="none">
+                  <button type="button" class="star-btn is-active" data-stars="1" role="radio" aria-checked="false" aria-label="1 star" tabindex="-1">★</button>
+                  <button type="button" class="star-btn is-active" data-stars="2" role="radio" aria-checked="false" aria-label="2 stars" tabindex="-1">★</button>
+                  <button type="button" class="star-btn is-active" data-stars="3" role="radio" aria-checked="false" aria-label="3 stars" tabindex="-1">★</button>
+                  <button type="button" class="star-btn is-active" data-stars="4" role="radio" aria-checked="false" aria-label="4 stars" tabindex="-1">★</button>
+                  <button type="button" class="star-btn is-active" data-stars="5" role="radio" aria-checked="true" aria-label="5 stars">★</button>
+                </div>
+              </div>
+              <textarea id="reviewText" rows="3" placeholder="Tell others about print quality, turnaround, or support..." aria-label="Your review" required maxlength="240"></textarea>
+              <button type="submit" class="btn btn-accent btn-full">Post review</button>
+              <p class="drawer-status" id="reviewStatus" role="status" aria-live="polite"></p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: QUESTIONS & STUDIO DESK -->
+    <section class="deck-view" data-view="questions" id="questions">
+      <div class="container view-inner">
+        <div class="view-head">
+          <h2>Questions</h2>
+          <button type="button" class="btn btn-accent" data-open-quote="Commercial print">Request a quote</button>
+        </div>
+
+        <div class="faq-live-grid">
+          <div class="faq-list-clean">
+            <div class="faq-item-live is-open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>Are drafts and ethics files kept private?</span>
+                <span class="svc-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-body">
+                <div><p>Yes. Every thesis, clearance form, and plagiarism check stays private and is never shared or reused.</p></div>
+              </div>
+            </div>
+
+            <div class="faq-item-live">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Can I check a print proof before bulk orders?</span>
+                <span class="svc-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-body">
+                <div><p>Yes. For banners, booklets, and large runs, ask for a sample proof before full production.</p></div>
+              </div>
+            </div>
+
+            <div class="faq-item-live">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>How fast are flyers and PVC ID cards?</span>
+                <span class="svc-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-body">
+                <div><p>Standard runs are ready the same day. Larger bulk orders and banners take 24-48 hours.</p></div>
+              </div>
+            </div>
+
+            <div class="faq-item-live">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Do you help pick the right printer or laptop?</span>
+                <span class="svc-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-body">
+                <div><p>Yes. Tell us your workload and budget and we recommend available models and toners.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="faq-desk geo-chamfer-tl">
+            <div class="desk-status"><span class="live-dot" aria-hidden="true"></span> Studio desk ready</div>
+            <h3>Still have a specific question?</h3>
+            <p>Ask directly about bulk pricing, custom thesis covers, ethical clearance formatting, or current printer stock.</p>
+            <div class="quick-prompts">
+              <button type="button" class="prompt-pill" data-open-quote="ID cards, flyers, and banners">Bulk ID quote</button>
+              <button type="button" class="prompt-pill" data-open-quote="Clearance, ethics, and binding">Thesis deadline</button>
+              <button type="button" class="prompt-pill" data-open-quote="Printers, laptops, and toners">Printer stock</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 8: CONTACT US & NEWSLETTER -->
+    <section class="deck-view" data-view="contact" id="contact">
+      <div class="container view-inner">
+        <div class="view-head">
+          <h2>Contact &amp; updates</h2>
+          <button type="button" class="btn btn-accent" data-open-quote="Commercial print">Request a quote</button>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card geo-chamfer-br">
+            <div class="desk-status"><span class="live-dot" aria-hidden="true"></span> Mon–Sat · 8:00 AM – 6:30 PM</div>
+            <h3>Send a direct message</h3>
+            <p>Reach our print and academic desk directly by email or launch WhatsApp with your message pre-filled.</p>
+            <form id="contactForm" class="contact-form">
+              <div class="field-row">
+                <input type="text" id="contactName" placeholder="Your name" aria-label="Your name" required autocomplete="name" />
+                <input type="email" id="contactEmail" placeholder="Your email address" aria-label="Your email address" required autocomplete="email" />
+              </div>
+              <textarea id="contactMessage" rows="2" placeholder="What do you need printed, bound, or quoted?" aria-label="Your message" required></textarea>
+              <div class="contact-actions">
+                <button type="submit" class="btn btn-accent">Send via Email</button>
+                <button type="button" class="btn btn-ghost" id="contactWaBtn">Send via WhatsApp</button>
+              </div>
+              <p class="drawer-status" id="contactStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <aside class="newsletter-card geo-chamfer-tl">
+            <span class="eyebrow">Studio Dispatch</span>
+            <h3>Get print promos &amp; hardware stock drops</h3>
+            <p>Enter your email for seasonal bulk print discounts, final-year clearance checklists, and new printer/laptop arrivals.</p>
+            <form id="newsletterForm" class="newsletter-form">
+              <div class="newsletter-input-row">
+                <input type="email" id="newsletterEmail" placeholder="you@example.com" aria-label="Email address for updates" autocomplete="email" required />
+                <button type="submit" class="btn btn-accent">Subscribe</button>
+              </div>
+              <p class="drawer-status" id="newsletterStatus" role="status" aria-live="polite"></p>
+            </form>
+            <div class="contact-channels">
+              <a href="mailto:hello@mudqowsolutions.com" class="channel-link" id="directMailLink">hello@mudqowsolutions.com</a>
+              <a href="https://wa.me/2348168214878" target="_blank" rel="noopener noreferrer" class="channel-link" id="directWaLink">WhatsApp Studio Desk</a>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="deck-footer">
+          <span>&copy; 2026 MUDQOW Solutions</span>
+          <div class="deck-contact">
+            <span>Commercial Print · Final-Year Support · Office Tech</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-over Quote Drawer -->
+  <div class="drawer-backdrop" id="quoteBackdrop" hidden></div>
+  <aside class="quote-drawer" id="quoteDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Request a quote</h2>
+      <button type="button" class="drawer-close" id="closeDrawer" aria-label="Close quote drawer">&times;</button>
+    </div>
+    <form class="drawer-form" id="quoteForm">
+      <label>
+        <span>Service</span>
+        <select id="quoteService" name="service">
+          <option value="ID cards, flyers, and banners">ID cards, flyers, and banners</option>
+          <option value="Commercial print">Commercial print</option>
+          <option value="Clearance, ethics, and binding">Clearance, ethics, and binding</option>
+          <option value="Final-year &amp; academic">Final-year &amp; academic</option>
+          <option value="Printers, laptops, and toners">Printers, laptops, and toners</option>
+        </select>
+      </label>
+
+      <div class="field-row">
+        <label>
+          <span>Quantity or copies</span>
+          <input type="number" id="quoteQty" name="qty" min="1" value="50" />
+        </label>
+        <label>
+          <span>Your email (for email quotes)</span>
+          <input type="email" id="quoteEmail" name="email" placeholder="you@example.com" />
+        </label>
+      </div>
+
+      <div class="field-group">
+        <span>Turnaround</span>
+        <div class="speed-toggle">
+          <button type="button" class="speed-btn is-active" data-speed="Same day">Same day</button>
+          <button type="button" class="speed-btn" data-speed="24-48h">24-48h</button>
+        </div>
+      </div>
+
+      <label>
+        <span>Project notes</span>
+        <textarea id="quoteNotes" name="notes" rows="3" placeholder="Paper size, binding color, or laptop budget"></textarea>
+      </label>
+
+      <div class="drawer-footer">
+        <div class="drawer-actions-split">
+          <button type="submit" class="btn btn-accent btn-lg" id="sendWhatsAppQuote">Send on WhatsApp</button>
+          <button type="button" class="btn btn-ghost btn-lg" id="sendEmailQuote">Send via Email</button>
+        </div>
+        <p class="drawer-status" id="drawerStatus" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </aside>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Local promo render — not referenced by the site
+mudqow-website-demo.mp4
+
+# Deployment / tooling output
+.vercel/
+node_modules/
+.DS_Store

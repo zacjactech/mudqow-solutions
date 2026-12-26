@@ -1,0 +1,119 @@
+/* ============================================================================
+   MUDQOW SOLUTIONS — Design Tokens (LOCKED)
+   Vocabulary: shadcn/ui-compatible semantic aliases in OKLCH
+   Locked Palette: Option C — "Studio Forest & Signal Lime"
+   Primary Logo: Pure Wordmark Lockup (MUDQOW / rule / SOLUTIONS)
+   Dark Mode: add class="dark" or data-theme="dark" on <html>
+   Rule: Components consume semantic tokens ONLY, never raw colors or primitives.
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. PRIMITIVES — Non-color scales (shared across all palettes)
+   ---------------------------------------------------------------------------- */
+:root {
+  /* Typography families (strictly 2 families) */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Type scale (7 steps, ~1.25 cadence from 16px base) */
+  --text-xs: 0.75rem;      /* 12px — micro labels, specs, badges */
+  --text-sm: 0.875rem;     /* 14px — nav, buttons, captions */
+  --text-base: 1rem;       /* 16px — body copy */
+  --text-lg: 1.25rem;      /* 20px — lead paragraphs */
+  --text-xl: 1.75rem;      /* 28px — card / sub-section titles */
+  --text-2xl: 2.5rem;      /* 40px — section H2 */
+  --text-3xl: 3.75rem;     /* 60px — hero display H1 */
+
+  /* Spacing scale (base-4) */
+  --space-1: 0.25rem;      /* 4px */
+  --space-2: 0.5rem;       /* 8px */
+  --space-3: 0.75rem;      /* 12px */
+  --space-4: 1rem;         /* 16px */
+  --space-6: 1.5rem;       /* 24px */
+  --space-8: 2rem;         /* 32px */
+  --space-12: 3rem;        /* 48px */
+  --space-16: 4rem;        /* 64px */
+
+  /* Radius scale (3 distinct base values derived from --radius) */
+  --radius: 0.25rem;                           /* 4px base */
+  --radius-sm: calc(var(--radius) - 2px);      /* 2px — badges, tags */
+  --radius-md: var(--radius);                  /* 4px — buttons, inputs */
+  --radius-lg: calc(var(--radius) + 4px);      /* 8px — cards, media frames */
+
+  /* Shadows (3 restrained levels, layered low-opacity) */
+  --shadow-sm: 0 1px 2px oklch(0.18 0.01 75 / 0.06);
+  --shadow-md: 0 4px 12px oklch(0.18 0.01 75 / 0.08), 0 1px 3px oklch(0.18 0.01 75 / 0.05);
+  --shadow-lg: 0 12px 32px oklch(0.18 0.01 75 / 0.12), 0 2px 6px oklch(0.18 0.01 75 / 0.06);
+
+  /* Named z-index layer scale (never use raw z-index numbers in components) */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* --------------------------------------------------------------------------
+     2. COLOR PRIMITIVES — LOCKED: Option C — Studio Forest & Signal Lime
+     Warm Stone Cream 10-step neutral ramp (hue ~100–162)
+     -------------------------------------------------------------------------- */
+  --neutral-50: oklch(0.968 0.008 100);  /* #F6F5F0 Stone Cream */
+  --neutral-100: oklch(0.936 0.010 100); /* #ECEAE2 Linen Card */
+  --neutral-200: oklch(0.880 0.014 102); /* #DBD8CC Warm Rule */
+  --neutral-300: oklch(0.806 0.016 102); /* #C4C0B2 Stone Edge */
+  --neutral-400: oklch(0.662 0.015 105); /* #969487 Moss Gray */
+  --neutral-500: oklch(0.528 0.014 115); /* #6B6D62 Bark Muted */
+  --neutral-600: oklch(0.422 0.014 128); /* #4C5148 Olive Ink */
+  --neutral-700: oklch(0.342 0.016 142); /* #343C34 Pine Rule */
+  --neutral-800: oklch(0.274 0.020 158); /* #1F2D27 Forest Card */
+  --neutral-900: oklch(0.206 0.022 162); /* #101D18 Deep Pine */
+
+  --brand-primary: oklch(0.29 0.048 164);       /* Studio Forest #14332A */
+  --brand-primary-strong: oklch(0.24 0.044 164);
+  --brand-accent-lime: oklch(0.89 0.20 124);    /* Signal Lime   #C7F040 */
+
+  --status-destructive: oklch(0.53 0.21 25);
+  --status-destructive-foreground: oklch(0.985 0.005 85);
+
+  /* --------------------------------------------------------------------------
+     3. SEMANTIC ALIASES — Light Mode (Default)
+     -------------------------------------------------------------------------- */
+  --background: var(--neutral-50);
+  --foreground: var(--neutral-900);
+  --card: var(--neutral-50);
+  --card-foreground: var(--neutral-900);
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--neutral-50);
+  --secondary: var(--neutral-100);
+  --secondary-foreground: var(--neutral-900);
+  --muted: var(--neutral-100);
+  --muted-foreground: var(--neutral-600);
+  --accent: var(--brand-accent-lime);
+  --accent-foreground: var(--neutral-900);
+  --border: var(--neutral-200);
+  --ring: var(--brand-primary);
+  --destructive: var(--status-destructive);
+  --destructive-foreground: var(--status-destructive-foreground);
+  --outline-image: oklch(0.20 0.02 162 / 0.10);
+}
+
+/* Dark Mode — Flip semantic aliases ONLY (primitives stay unchanged) */
+.dark,
+[data-theme="dark"] {
+  --background: var(--neutral-900);
+  --foreground: var(--neutral-50);
+  --card: var(--neutral-800);
+  --card-foreground: var(--neutral-50);
+  --primary: var(--brand-accent-lime);
+  --primary-foreground: var(--neutral-900);
+  --secondary: var(--neutral-800);
+  --secondary-foreground: var(--neutral-50);
+  --muted: var(--neutral-800);
+  --muted-foreground: var(--neutral-400);
+  --accent: var(--neutral-700);
+  --accent-foreground: var(--brand-accent-lime);
+  --border: var(--neutral-700);
+  --ring: var(--brand-accent-lime);
+  --outline-image: oklch(0.96 0.01 100 / 0.12);
+}
+
+/* Studio Forest & Signal Lime is the sole approved brand palette (no alternate palettes). */
